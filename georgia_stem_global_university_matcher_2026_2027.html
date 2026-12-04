@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Georgia STEM Global University Matcher (2026/2027)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #0b0f19;
+  --surface: #121826;
+  --surface-elevated: #1a2234;
+  --border: #263147;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-strong: #0284c7;
+  --reach-bg: rgba(168, 85, 247, 0.16);
+  --reach-fg: #d8b4fe;
+  --target-bg: rgba(56, 189, 248, 0.16);
+  --target-fg: #7dd3fc;
+  --safety-bg: rgba(16, 185, 129, 0.16);
+  --safety-fg: #6ee7b7;
+  --warn-bg: rgba(245, 158, 11, 0.14);
+  --warn-fg: #fcd34d;
+  --danger-bg: rgba(239, 68, 68, 0.15);
+  --danger-fg: #fca5a5;
+  --ok-bg: rgba(16, 185, 129, 0.14);
+  --ok-fg: #6ee7b7;
+  --radius: 12px;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="light"] {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-elevated: #f1f5f9;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --accent: #0284c7;
+  --accent-strong: #0369a1;
+  --reach-bg: rgba(147, 51, 234, 0.12);
+  --reach-fg: #7e22ce;
+  --target-bg: rgba(2, 132, 199, 0.12);
+  --target-fg: #0369a1;
+  --safety-bg: rgba(5, 150, 105, 0.12);
+  --safety-fg: #047857;
+  --warn-bg: rgba(217, 119, 6, 0.12);
+  --warn-fg: #b45309;
+  --danger-bg: rgba(220, 38, 38, 0.12);
+  --danger-fg: #b91c1c;
+  --ok-bg: rgba(5, 150, 105, 0.12);
+  --ok-fg: #047857;
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+}
+
+.topbar-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0.9rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.brand-badge {
+  background: linear-gradient(135deg, #0284c7, #6366f1);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary { background: var(--accent-strong); color: #fff; }
+.btn-primary:hover:not(:disabled) { filter: brightness(1.1); }
+.btn-secondary { background: var(--surface-elevated); color: var(--text); border-color: var(--border); }
+.btn-secondary:hover:not(:disabled) { border-color: var(--accent); }
+.btn-ghost { background: transparent; color: var(--text-muted); border-color: var(--border); }
+.btn-ghost:hover:not(:disabled) { color: var(--text); border-color: var(--text-muted); }
+.btn-link { background: none; border: none; color: var(--accent); cursor: pointer; font-size: 0.82rem; font-weight: 600; padding: 0; }
+
+.layout {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.sidebar { position: sticky; top: 76px; }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.15rem;
+  box-shadow: var(--shadow);
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.panel-header h2 { margin: 0; font-size: 1rem; font-weight: 700; }
+.panel-sub { margin: 0.15rem 0 0; font-size: 0.82rem; color: var(--text-muted); }
+
+.control-group { margin-bottom: 1.05rem; }
+.control-group:last-child { margin-bottom: 0; }
+
+.control-group label, .group-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.35rem;
+}
+
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.35rem;
+}
+.label-row label { margin-bottom: 0; }
+
+.value-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--surface-elevated);
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+select, input[type="number"] {
+  width: 100%;
+  background: var(--surface-elevated);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.85rem;
+  font-family: inherit;
+}
+
+.split-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.gpa-conversion {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.35rem;
+  padding: 0.4rem 0.6rem;
+  background: var(--surface-elevated);
+  border-radius: 8px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.gpa-conversion strong { color: var(--text); }
+
+.checkbox-row {
+  display: flex !important;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500 !important;
+  font-size: 0.8rem !important;
+  color: var(--text-muted) !important;
+  margin-top: 0.45rem;
+  cursor: pointer;
+}
+
+.highlight-toggle {
+  padding: 0.5rem 0.6rem;
+  background: var(--target-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text) !important;
+}
+
+.region-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.pill-check {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.8rem !important;
+  font-weight: 500 !important;
+  cursor: pointer;
+  margin-bottom: 0 !important;
+}
+
+.content { display: flex; flex-direction: column; gap: 1.15rem; min-width: 0; }
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.85rem;
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.kpi-label { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+.kpi-value { font-size: 1.35rem; font-weight: 700; }
+.kpi-sub { font-size: 0.78rem; color: var(--text-muted); }
+
+.chart-panel { padding: 1rem 1.15rem; }
+.chart-box { position: relative; height: 270px; width: 100%; }
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.results-header h2 { margin: 0; font-size: 1.05rem; }
+
+.university-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1rem;
+}
+
+.uni-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.uni-card:hover { border-color: var(--accent); }
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.card-title { margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.3; }
+.card-loc { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.15rem; }
+
+.tier-badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.tier-Reach { background: var(--reach-bg); color: var(--reach-fg); }
+.tier-Target { background: var(--target-bg); color: var(--target-fg); }
+.tier-Safety { background: var(--safety-bg); color: var(--safety-fg); }
+
+.program-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.cost-box {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.7rem 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cost-main { display: flex; flex-direction: column; }
+.cost-label { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+.cost-net { font-size: 1.15rem; font-weight: 700; }
+.cost-gross { font-size: 0.76rem; color: var(--text-muted); }
+
+.budget-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.budget-ok { background: var(--ok-bg); color: var(--ok-fg); }
+.budget-over { background: var(--danger-bg); color: var(--danger-fg); }
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem 0.75rem;
+  font-size: 0.79rem;
+}
+.meta-item span { display: block; color: var(--text-muted); font-size: 0.72rem; }
+.meta-item strong { font-weight: 600; }
+
+.aid-summary {
+  font-size: 0.79rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.warnings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.warning-chip {
+  font-size: 0.76rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: 6px;
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+}
+.warning-chip.danger { background: var(--danger-bg); color: var(--danger-fg); }
+
+.card-footer {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+.hidden { display: none !important; }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.modal-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.7); }
+.modal-dialog {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 1040px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  gap: 1rem;
+}
+.modal-header h2 { margin: 0; font-size: 1.1rem; }
+.modal-actions { display: flex; gap: 0.5rem; }
+.compare-table-wrap { overflow: auto; }
+
+table.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+table.compare-table th, table.compare-table td {
+  border: 1px solid var(--border);
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+table.compare-table th { background: var(--surface-elevated); font-weight: 600; width: 165px; }
+
+.footer {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 1.25rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; }
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 540px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+  .university-grid { grid-template-columns: 1fr; }
+}
+
+</style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">GE → GLOBAL</div>
+        <div>
+          <h1>STEM University Matcher</h1>
+          <p class="subtitle">2026/2027 English-Taught CS, Math &amp; Engineering · 25 Accredited Programs</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="compare-open-btn" class="btn btn-secondary" type="button" disabled>
+          Compare (<span id="compare-count">0</span>/4)
+        </button>
+        <button id="theme-toggle-btn" class="btn btn-ghost" type="button" aria-label="Toggle color theme">
+          Light Mode
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar" aria-label="Student Profile Filters">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Your Student Profile</h2>
+          <button id="reset-btn" class="btn-link" type="button">Reset</button>
+        </div>
+
+        <div class="control-group">
+          <div class="label-row">
+            <label for="gpa10-input">Georgian GPA (10-point scale)</label>
+            <span id="gpa10-badge" class="value-pill">9.2 / 10</span>
+          </div>
+          <input id="gpa10-input" type="range" min="1.0" max="10.0" step="0.1" value="9.2" />
+          <div class="gpa-conversion">
+            <span>US 4.0 Scale: <strong id="gpa4-display">3.68</strong></span>
+            <span>Percentage: <strong id="gpa-pct-display">92%</strong></span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="label-row">
+            <label for="sat-input">SAT Score (400–1600)</label>
+            <span id="sat-badge" class="value-pill">1460</span>
+          </div>
+          <input id="sat-input" type="range" min="400" max="1600" step="10" value="1460" />
+          <label class="checkbox-row">
+            <input id="no-sat-checkbox" type="checkbox" />
+            <span>No SAT yet (show test-optional / warn if required)</span>
+          </label>
+        </div>
+
+        <div class="control-group">
+          <label for="english-type">English Proficiency</label>
+          <div class="split-inputs">
+            <select id="english-type">
+              <option value="ielts" selected>IELTS Academic (0–9.0)</option>
+              <option value="toefl120">TOEFL iBT (0–120)</option>
+              <option value="toefl6">TOEFL iBT (1–6, 2026)</option>
+              <option value="none">Not taken yet</option>
+            </select>
+            <input id="english-score" type="number" step="0.5" min="0" max="120" value="7.0" aria-label="English test score" />
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="label-row">
+            <label for="budget-input">Max Annual Budget (USD/yr)</label>
+            <span id="budget-badge" class="value-pill">$15,000</span>
+          </div>
+          <input id="budget-input" type="range" min="0" max="100000" step="1000" value="15000" />
+          <label class="checkbox-row highlight-toggle">
+            <input id="full-aid-checkbox" type="checkbox" />
+            <span>I need full / near-full financial aid (≤ $5,000/yr net)</span>
+          </label>
+        </div>
+
+        <div class="control-group">
+          <label for="major-select">Intended Major</label>
+          <select id="major-select">
+            <option value="All">All STEM (CS, Math, Engineering)</option>
+            <option value="Computer Science">Computer Science &amp; AI</option>
+            <option value="Mathematics">Mathematics &amp; Data Science</option>
+            <option value="Engineering">Engineering (EE, ME, Aero, etc.)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <span class="group-label">Preferred Regions</span>
+          <div class="region-pills">
+            <label class="pill-check">
+              <input type="checkbox" name="region" value="Europe" checked />
+              <span>Europe</span>
+            </label>
+            <label class="pill-check">
+              <input type="checkbox" name="region" value="Asia" checked />
+              <span>Asia</span>
+            </label>
+            <label class="pill-check">
+              <input type="checkbox" name="region" value="US & Middle East" checked />
+              <span>US &amp; Middle East</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="split-inputs">
+            <div>
+              <label for="tier-filter">Tier Filter</label>
+              <select id="tier-filter">
+                <option value="All">All Tiers</option>
+                <option value="Reach">Reach</option>
+                <option value="Target">Target</option>
+                <option value="Safety">Safety</option>
+              </select>
+            </div>
+            <div>
+              <label for="sort-select">Sort By</label>
+              <select id="sort-select">
+                <option value="match">Best Match Score</option>
+                <option value="cost">Lowest Net Cost</option>
+                <option value="deadline">Earliest Deadline</option>
+                <option value="aid">Highest Aid %</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="content">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Matching Programs</span>
+          <strong id="kpi-total" class="kpi-value">0</strong>
+          <span class="kpi-sub" id="kpi-budget-sub">0 within budget</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Reach / Target / Safety</span>
+          <strong id="kpi-tiers" class="kpi-value">0 / 0 / 0</strong>
+          <span class="kpi-sub">Based on GPA &amp; SAT</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Lowest Est. Net Cost</span>
+          <strong id="kpi-lowest-cost" class="kpi-value">—</strong>
+          <span class="kpi-sub">Annual out-of-pocket</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Full-Aid Eligible</span>
+          <strong id="kpi-full-aid" class="kpi-value">0</strong>
+          <span class="kpi-sub">Need-blind, grants, or 100% merit</span>
+        </div>
+      </div>
+
+      <div class="panel chart-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Estimated Annual Cost Breakdown (Top 8 Matches)</h2>
+            <p class="panel-sub">Gross tuition + living vs. estimated out-of-pocket cost after scholarships/grants (USD/yr)</p>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="cost-chart"></canvas>
+        </div>
+      </div>
+
+      <div id="results-header" class="results-header">
+        <h2 id="results-title">University Matches</h2>
+        <span id="results-note" class="panel-sub"></span>
+      </div>
+
+      <div id="university-grid" class="university-grid"></div>
+      <div id="empty-state" class="empty-state hidden">
+        <h3>No universities match your current filters</h3>
+        <p>Try expanding your preferred regions, raising your budget, or toggling off strict filters.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="compare-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title">
+    <div class="modal-backdrop" id="compare-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="compare-modal-title">Side-by-Side University Comparison</h2>
+        <div class="modal-actions">
+          <button id="clear-compare-btn" class="btn btn-ghost" type="button">Clear All</button>
+          <button id="close-compare-btn" class="btn btn-secondary" type="button">Close</button>
+        </div>
+      </div>
+      <div id="compare-table-wrap" class="compare-table-wrap"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Data compiled for the 2026/2027 admissions cycle (reference date: December 2026). Always verify final deadlines and Georgian Atestati / visa rules on each university's official admissions portal.</p>
+  </footer>
+
+  <script>
+window.__UNIVERSITIES_DATA__ = [{"id": "mit", "name": "Massachusetts Institute of Technology (MIT)", "region": "US & Middle East", "country": "United States", "city": "Cambridge, MA", "majors": ["Computer Science", "Mathematics", "Engineering"], "programs": ["SB in Computer Science and Engineering (Course 6-3)", "SB in Mathematics with Computer Science (Course 18C)", "SB in Electrical, Mechanical, Aerospace & Civil Engineering"], "selectivity": "Hyper-Selective", "min_gpa_4": 3.9, "gpa_notes": "Holistic review; no formal cutoff, competitive international admits are top of class.", "sat_policy": "Required", "min_sat": 1520, "sat_range": "1520-1580", "ielts_min": 7.0, "toefl_min_120": 90, "toefl_min_6": 5.0, "english_notes": "IELTS 7.5 or TOEFL 100 (5.5 on 2026 scale) recommended.", "tuition_annual": {"amount": 66720, "currency": "USD", "usd": 66720}, "living_cost_annual": {"amount": 26040, "currency": "USD", "usd": 26040}, "financial_aid": {"type": "Need-blind", "max_coverage_pct": 100, "full_aid_possible": true, "grants": ["MIT Need-Based Financial Aid (100% demonstrated need)"], "summary": "Need-blind for international students; meets 100% of demonstrated need (tuition-free under $200k family income)."}, "deadlines": {"early": "2026-11-01", "regular": "2027-01-04", "label": "EA: Nov 1, 2026 (closed) | RA: Jan 4, 2027"}, "georgia_notes": "SAT or ACT is strictly required for all applicants.", "admissions_url": "https://mitadmissions.org/apply/firstyear/deadlines-requirements/"}, {"id": "princeton", "name": "Princeton University", "region": "US & Middle East", "country": "United States", "city": "Princeton, NJ", "majors": ["Computer Science", "Mathematics", "Engineering"], "programs": ["BSE / AB in Computer Science", "AB in Mathematics", "BSE in Electrical & Computer, Mechanical & Aerospace, Chemical, Civil Engineering"], "selectivity": "Hyper-Selective", "min_gpa_4": 3.9, "gpa_notes": "Holistic review; top academic rigor expected.", "sat_policy": "Optional", "min_sat": 1500, "sat_range": "1500-1560", "ielts_min": 7.0, "toefl_min_120": 100, "toefl_min_6": 5.0, "english_notes": "Required unless 3+ years in English-medium secondary school (no fixed numeric cutoff published).", "tuition_annual": {"amount": 68140, "currency": "USD", "usd": 68140}, "living_cost_annual": {"amount": 26484, "currency": "USD", "usd": 26484}, "financial_aid": {"type": "Need-blind", "max_coverage_pct": 100, "full_aid_possible": true, "grants": ["Princeton No-Loan Need-Based Aid"], "summary": "Need-blind for international students; meets 100% of demonstrated need with grants only (no loans)."}, "deadlines": {"early": "2026-11-01", "regular": "2027-01-01", "label": "SCEA: Nov 1, 2026 (closed) | RD: Jan 1, 2027"}, "georgia_notes": "Test-optional for 2026/2027 cycle (returning to required in 2027/2028).", "admissions_url": "https://admission.princeton.edu/apply/international-students"}, {"id": "amherst", "name": "Amherst College", "region": "US & Middle East", "country": "United States", "city": "Amherst, MA", "majors": ["Computer Science", "Mathematics"], "programs": ["BA in Computer Science", "BA in Mathematics"], "selectivity": "Hyper-Selective", "min_gpa_4": 3.85, "gpa_notes": "90% of ranked admits are in the top 10% of their class.", "sat_policy": "Optional", "min_sat": 1470, "sat_range": "1470-1580", "ielts_min": 7.5, "toefl_min_120": 100, "toefl_min_6": 5.5, "english_notes": "Strongly recommended minimums; waiver available if last 2 years taught in English.", "tuition_annual": {"amount": 75330, "currency": "USD", "usd": 75330}, "living_cost_annual": {"amount": 22830, "currency": "USD", "usd": 22830}, "financial_aid": {"type": "Need-blind", "max_coverage_pct": 100, "full_aid_possible": true, "grants": ["Amherst Need-Based Scholarship"], "summary": "Need-blind for international students; meets 100% of calculated financial need."}, "deadlines": {"early": "2026-11-09", "regular": "2027-01-05", "label": "ED: Nov 9, 2026 (closed) | RD: Jan 5, 2027"}, "georgia_notes": "Liberal arts college offering BA in CS and Math (no Engineering degree).", "admissions_url": "https://www.amherst.edu/admission/apply/international"}, {"id": "rochester", "name": "University of Rochester", "region": "US & Middle East", "country": "United States", "city": "Rochester, NY", "majors": ["Computer Science", "Mathematics", "Engineering"], "programs": ["BS in Computer Science", "BS in Applied Mathematics / Mathematics & Statistics", "BS in Mechanical, Electrical & Computer, Optical, Biomedical, Chemical Engineering"], "selectivity": "Selective", "min_gpa_4": 3.7, "gpa_notes": "Holistic review; strong STEM coursework expected.", "sat_policy": "Optional", "min_sat": 1410, "sat_range": "1410-1540", "ielts_min": 7.5, "toefl_min_120": 100, "toefl_min_6": 5.0, "english_notes": "DET 130 also accepted.", "tuition_annual": {"amount": 71750, "currency": "USD", "usd": 71750}, "living_cost_annual": {"amount": 24272, "currency": "USD", "usd": 24272}, "financial_aid": {"type": "Need-based", "max_coverage_pct": 95, "full_aid_possible": true, "grants": ["Need-Based Aid (Need-Aware)", "Automatic Merit Scholarships"], "summary": "Need-aware for international applicants, but meets 100% of demonstrated need if admitted; merit scholarships also available."}, "deadlines": {"early": "2026-12-01", "regular": "2027-01-05", "label": "Priority Merit: Dec 1, 2026 (closed) | ED II / RD: Jan 5, 2027"}, "georgia_notes": "Need-aware admission means high financial need increases selectivity.", "admissions_url": "https://admissions.rochester.edu/applying/international-students/"}, {"id": "lehigh", "name": "Lehigh University", "region": "US & Middle East", "country": "United States", "city": "Bethlehem, PA", "majors": ["Computer Science", "Mathematics", "Engineering"], "programs": ["BS in Computer Science", "BS in Computer Science and Business", "BS in Engineering (Rossin College)"], "selectivity": "Selective", "min_gpa_4": 3.65, "gpa_notes": "Holistic review; competitive engineering/CS profile.", "sat_policy": "Optional", "min_sat": 1430, "sat_range": "1430-1520", "ielts_min": 7.5, "toefl_min_120": 95, "toefl_min_6": 5.5, "english_notes": "Strong English proficiency guidance: IELTS 7.5+, TOEFL 95+ (5.5+ new), or DET 120+.", "tuition_annual": {"amount": 69420, "currency": "USD", "usd": 69420}, "living_cost_annual": {"amount": 20400, "currency": "USD", "usd": 20400}, "financial_aid": {"type": "Need-based", "max_coverage_pct": 85, "full_aid_possible": false, "grants": ["Limited International Need-Based Aid", "Merit Scholarships ($15k+/yr)"], "summary": "Need-aware with limited international need-based aid; merit scholarships awarded to top ~26% of admits."}, "deadlines": {"early": "2027-01-01", "regular": "2027-01-15", "label": "ED II: Jan 1, 2027 | RD & CSS Profile: Jan 15, 2027"}, "georgia_notes": "Limited full-ride availability for international students; budget gap likely if high need.", "admissions_url": "https://www2.lehigh.edu/admissions/international-students"}, {"id": "asu", "name": "Arizona State University (ASU)", "region": "US & Middle East", "country": "United States", "city": "Tempe, AZ", "majors": ["Computer Science", "Mathematics", "Engineering"], "programs": ["BS in Computer Science (AI, Cybersecurity, Software Engineering)", "BSE in Computer Systems, Mechanical, Electrical, Aerospace, Civil Engineering", "BS in Computational Mathematical Sciences"], "selectivity": "Accessible", "min_gpa_4": 3.0, "gpa_notes": "3.00 ABOR GPA minimum; Engineering higher-criteria majors accept 1210 SAT as alternative.", "sat_policy": "Not Required", "min_sat": 1210, "sat_range": "1210-1380", "ielts_min": 6.5, "toefl_min_120": 79, "toefl_min_6": 4.0, "english_notes": "Fulton Engineering requires IELTS 6.5 or TOEFL 79 (4.0 on 2026 scale) or DET 105.", "tuition_annual": {"amount": 39062, "currency": "USD", "usd": 39062}, "living_cost_annual": {"amount": 30844, "currency": "USD", "usd": 30844}, "financial_aid": {"type": "Merit", "max_coverage_pct": 25, "full_aid_possible": false, "grants": ["New American University Scholarship ($10,000-$17,500/yr)"], "summary": "Merit-only for international students ($10,000-$17,500/yr); no need-based aid."}, "deadlines": {"early": null, "regular": "2027-01-15", "label": "Fall Priority: Jan 15, 2027 (Rolling afterward)"}, "georgia_notes": "Strong safety option, but out-of-pocket cost remains ~$52k+/yr even with max merit.", "admissions_url": "https://admission.asu.edu/apply/international/first-year"}, {"id": "nyuad", "name": "New York University Abu Dhabi (NYUAD)", "region": "US & Middle East", "country": "United Arab Emirates", "city": "Abu Dhabi", "majors": ["Computer Science", "Mathematics", "Engineering"], "programs": ["BSc in Computer Science", "BSc in Mathematics", "BSc in Bioengineering, Civil, Computer, Electrical, Mechanical Engineering"], "selectivity": "Hyper-Selective", "min_gpa_4": 3.85, "gpa_notes": "Holistic review emphasizing strong calculus/math preparation.", "sat_policy": "Optional", "min_sat": 1480, "sat_range": "1480-1550", "ielts_min": 7.5, "toefl_min_120": 100, "toefl_min_6": 5.0, "english_notes": "Exempt if 3+ consecutive years in an English-only curriculum.", "tuition_annual": {"amount": 68574, "currency": "USD", "usd": 68574}, "living_cost_annual": {"amount": 21860, "currency": "USD", "usd": 21860}, "financial_aid": {"type": "Need-based", "max_coverage_pct": 100, "full_aid_possible": true, "grants": ["NYUAD Need-Based Financial Aid (CSS Profile)"], "summary": "Covers up to 100% of demonstrated need (tuition, housing, meals, insurance, books, and travel) for all nationalities."}, "deadlines": {"early": "2027-01-01", "regular": "2027-01-05", "label": "ED II: Jan 1, 2027 | RD: Jan 5, 2027 (CSS: Feb 1)"}, "georgia_notes": "Popular among Georgian STEM applicants for generous full-COA need-based packages.", "admissions_url": "https://nyuad.nyu.edu/en/apply/undergraduate/apply/entry-requirements.html"}, {"id": "cmuq", "name": "Carnegie Mellon University in Qatar (CMU-Q)", "region": "US & Middle East", "country": "Qatar", "city": "Doha", "majors": ["Computer Science"], "programs": ["BS in Computer Science", "BS in Artificial Intelligence", "BS in Information Systems"], "selectivity": "Selective", "min_gpa_4": 3.7, "gpa_notes": "Holistic review prioritizing math, physics, and CS rigor.", "sat_policy": "Required", "min_sat": 1440, "sat_range": "1440-1540", "ielts_min": 7.0, "toefl_min_120": 100, "toefl_min_6": 5.0, "english_notes": "Waived automatically with SAT Reading & Writing >= 600 or ACT English & Reading >= 26.", "tuition_annual": {"amount": 69702, "currency": "USD", "usd": 69702}, "living_cost_annual": {"amount": 17086, "currency": "USD", "usd": 17086}, "financial_aid": {"type": "Need-based", "max_coverage_pct": 100, "full_aid_possible": true, "grants": ["Qatar Foundation (QF) Need-Based Grant", "CMU-Q Academic Merit Scholarships"], "summary": "QF Need-Based Grant covers up to 100% of COA in Regular Decision with no repayment."}, "deadlines": {"early": null, "regular": "2027-01-15", "label": "RD: Jan 15, 2027 | QF Grant Priority: Feb 1, 2027"}, "georgia_notes": "International applicants seeking aid MUST apply Regular Decision (not ED).", "admissions_url": "https://www.qatar.cmu.edu/admission/how-to-apply/"}, {"id": "kaist", "name": "KAIST (Korea Advanced Institute of Science and Technology)", "region": "Asia", "country": "South Korea", "city": "Daejeon", "majors": ["Computer Science", "Mathematics", "Engineering"], "programs": ["BSc in School of Computing", "BSc in Mathematical Sciences", "BSc in Electrical, Mechanical, Aerospace, Chemical & Industrial Engineering"], "selectivity": "Selective", "min_gpa_4": 3.7, "gpa_notes": "Holistic review emphasizing math and science grades; 2.7/4.3 GPA needed to retain scholarship.", "sat_policy": "Optional", "min_sat": 1450, "sat_range": "1420-1530", "ielts_min": 6.5, "toefl_min_120": 83, "toefl_min_6": 4.5, "english_notes": "IELTS 6.5 or TOEFL 83 recommended; waivers available for English-medium high schools.", "tuition_annual": {"amount": 6000, "currency": "USD", "usd": 6000}, "living_cost_annual": {"amount": 7800, "currency": "USD", "usd": 7800}, "financial_aid": {"type": "Merit", "max_coverage_pct": 100, "full_aid_possible": true, "grants": ["KAIST International Undergraduate Scholarship (100% tuition + KRW 350k/mo)", "Global Korea Scholarship (GKS)"], "summary": "KAIST Scholarship covers 100% tuition for 8 semesters + KRW 350,000/month (~$260/mo) living stipend + health insurance."}, "deadlines": {"early": "2026-10-22", "regular": "2027-01-14", "label": "Early: Oct 22, 2026 (closed) | Regular Fall 2027: Jan 14, 2027"}, "georgia_notes": "SAT/Olympiad credentials strongly boost competitiveness; Georgian students can also apply via GKS.", "admissions_url": "https://admission.kaist.ac.kr/intl-undergraduate/application/ApplicationGuide/ApplicationTimeline"}, {"id": "unist", "name": "UNIST (Ulsan National Institute of Science and Technology)", "region": "Asia", "country": "South Korea", "city": "Ulsan", "majors": ["Computer Science", "Mathematics", "Engineering"], "programs": ["BSc in Computer Science and Engineering", "BSc in Mathematical Sciences", "BSc in Mechanical, Materials, Energy & Chemical, Nuclear, Industrial Engineering"], "selectivity": "Moderate", "min_gpa_4": 3.4, "gpa_notes": "Holistic review; GED/online high school credentials excluded.", "sat_policy": "Optional", "min_sat": 1350, "sat_range": "1320-1450", "ielts_min": 6.5, "toefl_min_120": 80, "toefl_min_6": 4.5, "english_notes": "Official IELTS Academic or TOEFL iBT score required.", "tuition_annual": {"amount": 4400, "currency": "USD", "usd": 4400}, "living_cost_annual": {"amount": 3500, "currency": "USD", "usd": 3500}, "financial_aid": {"type": "Merit", "max_coverage_pct": 100, "full_aid_possible": true, "grants": ["UNIST International Undergraduate Scholarship (100% tuition + up to KRW 630k/mo)", "GKS"], "summary": "Up to 100% tuition waiver + monthly stipend tiers (KRW 130k / 330k / 630k) + meal & insurance support."}, "deadlines": {"early": null, "regular": "2027-01-22", "label": "Fall 2027 Intake: Dec 2, 2026 - Jan 22, 2027"}, "georgia_notes": "Very low living cost on campus in Ulsan (~$2,500-$4,500/yr).", "admissions_url": "https://admu-intl.unist.ac.kr/admission-eng/admissions/admissions.do?mode=list&article.offset=0"}, {"id": "yonsei-uic", "name": "Yonsei University — Underwood International College (UIC)", "region": "Asia", "country": "South Korea", "city": "Seoul / Songdo", "majors": ["Engineering"], "programs": ["BEng in Nano Science and Engineering (NSE)", "BEng in Energy & Environmental Science and Engineering (EESE)", "BSc in Bio-Convergence"], "selectivity": "Selective", "min_gpa_4": 3.5, "gpa_notes": "200-point document review + 100-point online interview.", "sat_policy": "Optional", "min_sat": 1350, "sat_range": "1300-1450", "ielts_min": 6.5, "toefl_min_120": 85, "toefl_min_6": 4.5, "english_notes": "English proficiency score required starting AY 2027 intake.", "tuition_annual": {"amount": 12000, "currency": "USD", "usd": 12000}, "living_cost_annual": {"amount": 7200, "currency": "USD", "usd": 7200}, "financial_aid": {"type": "Merit", "max_coverage_pct": 100, "full_aid_possible": false, "grants": ["UIC Admissions Scholarship (up to 100% tuition for 4 years)"], "summary": "Automatic consideration for up to 100% 4-year tuition waiver; living expenses paid by student."}, "deadlines": {"early": "2026-09-22", "regular": "2027-03-31", "label": "Spring 2027 (closed) | Fall 2027 2nd Round: Opens March 2027"}, "georgia_notes": "Interdisciplinary engineering tracks (Nano/Energy) rather than pure CS.", "admissions_url": "https://uic.yonsei.ac.kr/admission.php?mid=m04_02_02"}, {"id": "science-tokyo-gsep", "name": "Institute of Science Tokyo (Science Tokyo) — GSEP", "region": "Asia", "country": "Japan", "city": "Tokyo", "majors": ["Engineering"], "programs": ["BEng in Transdisciplinary Science and Engineering (Global Scientists and Engineers Program)"], "selectivity": "Selective", "min_gpa_4": 3.5, "gpa_notes": "Holistic document screening + online interview; strong math/science record required.", "sat_policy": "Optional", "min_sat": 1400, "sat_range": "1380-1500", "ielts_min": 6.5, "toefl_min_120": 80, "toefl_min_6": 4.5, "english_notes": "TOEFL iBT or IELTS Academic paper test required (IELTS Online not accepted).", "tuition_annual": {"amount": 4100, "currency": "USD", "usd": 4100}, "living_cost_annual": {"amount": 12000, "currency": "USD", "usd": 12000}, "financial_aid": {"type": "Government Grant", "max_coverage_pct": 100, "full_aid_possible": true, "grants": ["MEXT University Recommendation (100% tuition + JPY 120k/mo + airfare)"], "summary": "8 top GSEP admits receive MEXT full tuition + JPY 120,000/month (~$780/mo) stipend for 4 years."}, "deadlines": {"early": "2026-08-21", "regular": "2027-08-20", "label": "April 2027 entry (closed) | Next cycle (April 2028): Aug 2027"}, "georgia_notes": "April-start Japanese academic calendar; 2027 entry already closed in Aug 2026.", "admissions_url": "https://admissions.isct.ac.jp/en/013/undergraduate/programs/gsep"}, {"id": "waseda-fse", "name": "Waseda University — Faculty of Science & Engineering", "region": "Asia", "country": "Japan", "city": "Tokyo", "majors": ["Computer Science", "Mathematics", "Engineering"], "programs": ["BSc in Mathematical Sciences", "BEng in Computer Science and Communications Engineering", "BEng in Mechanical, Civil & Environmental Engineering"], "selectivity": "Selective", "min_gpa_4": 3.5, "gpa_notes": "Holistic screening; 2026 English-based admits averaged SAT 1415-1499.", "sat_policy": "Required", "min_sat": 1415, "sat_range": "1415-1500", "ielts_min": 6.5, "toefl_min_120": 85, "toefl_min_6": 4.5, "english_notes": "Requires standardized tests covering Math, Physics, and Chemistry (e.g. SAT + APs or ACT).", "tuition_annual": {"amount": 11300, "currency": "USD", "usd": 11300}, "living_cost_annual": {"amount": 9800, "currency": "USD", "usd": 9800}, "financial_aid": {"type": "Merit", "max_coverage_pct": 100, "full_aid_possible": false, "grants": ["Waseda Outright Tuition Grants (Partial-Full)", "External Scholarships"], "summary": "Partial to full tuition grants available for top privately financed international students."}, "deadlines": {"early": null, "regular": "2027-01-28", "label": "Sept 2027 Entry (AO): Jan 7 - Jan 28, 2027"}, "georgia_notes": "Must submit Math, Physics, and Chemistry standardized exam scores (APs or equivalent).", "admissions_url": "https://www.waseda.jp/fsci/en/admissions_us/"}, {"id": "hku", "name": "The University of Hong Kong (HKU)", "region": "Asia", "country": "Hong Kong", "city": "Hong Kong", "majors": ["Computer Science", "Mathematics", "Engineering"], "programs": ["BEng in Computer Science / AI & Data Science", "BSc in Mathematics / Statistical Decision Sciences", "BEng Elite Programme (Electrical, Mechanical, Robotics, Systems)"], "selectivity": "Selective", "min_gpa_4": 3.7, "gpa_notes": "High national/international grades; US-track requires SAT 1380+ and 2 APs at 3+.", "sat_policy": "Optional", "min_sat": 1380, "sat_range": "1380-1520", "ielts_min": 6.5, "toefl_min_120": 93, "toefl_min_6": 5.0, "english_notes": "IELTS 6.5 (min 6.0 W/S) or TOEFL 5.0+ (2026 scale) or SAT R&W 610+.", "tuition_annual": {"amount": 35900, "currency": "USD", "usd": 35900}, "living_cost_annual": {"amount": 10700, "currency": "USD", "usd": 10700}, "financial_aid": {"type": "Merit", "max_coverage_pct": 100, "full_aid_possible": true, "grants": ["HKU Entrance Scholarships (up to 100% tuition + living stipend)", "BEng Elite HKD 150k Award"], "summary": "Entrance scholarships cover up to 100% tuition plus renewable living allowances for top international applicants."}, "deadlines": {"early": "2026-11-25", "regular": "2027-08-25", "label": "1st Round: Nov 25, 2026 (closed) | Rolling: through Aug 25, 2027"}, "georgia_notes": "Early/Rolling evaluation favors applying by Jan-Feb 2027 for scholarship priority.", "admissions_url": "https://admissions.hku.hk/apply/international-qualifications"}, {"id": "hkust", "name": "The Hong Kong University of Science and Technology (HKUST)", "region": "Asia", "country": "Hong Kong", "city": "Clear Water Bay, Hong Kong", "majors": ["Computer Science", "Mathematics", "Engineering"], "programs": ["BEng in Computer Science and Engineering", "BEng in Engineering with Extended Major in AI", "BSc in Mathematics / Data Science and Technology"], "selectivity": "Selective", "min_gpa_4": 3.65, "gpa_notes": "Min SAT 1190 + 2 APs at 3+, though 2026 admitted mid-50% SAT was 1480-1540.", "sat_policy": "Optional", "min_sat": 1480, "sat_range": "1480-1540", "ielts_min": 6.0, "toefl_min_120": 80, "toefl_min_6": 4.5, "english_notes": "IELTS 6.0 or TOEFL 4.5+ (2026 scale) or SAT ERW 590+.", "tuition_annual": {"amount": 33300, "currency": "USD", "usd": 33300}, "living_cost_annual": {"amount": 9500, "currency": "USD", "usd": 9500}, "financial_aid": {"type": "Merit", "max_coverage_pct": 100, "full_aid_possible": true, "grants": ["HKUST University Admissions Scholarship", "Olympiad Medalists Scholarship"], "summary": "Automatic consideration for up to 100% tuition + living allowance; Olympiad medalists receive top-tier awards."}, "deadlines": {"early": "2026-11-25", "regular": "2027-06-30", "label": "Priority: Nov 25, 2026 (closed) | Rolling: through Jun 30, 2027"}, "georgia_notes": "Strong fit for Georgian IOI/IMO/IPhO Olympiad participants.", "admissions_url": "https://join.hkust.edu.hk/admissions/international-qualifications"}, {"id": "cuhk", "name": "The Chinese University of Hong Kong (CUHK)", "region": "Asia", "country": "Hong Kong", "city": "Sha Tin, Hong Kong", "majors": ["Computer Science", "Mathematics", "Engineering"], "programs": ["BEng in Computer Science and Engineering", "BEng in Mathematics and Information Engineering", "BSc in Mathematics / Computational Data Science"], "selectivity": "Selective", "min_gpa_4": 3.6, "gpa_notes": "Holistic evaluation of international qualifications.", "sat_policy": "Optional", "min_sat": 1400, "sat_range": "1380-1500", "ielts_min": 6.0, "toefl_min_120": 80, "toefl_min_6": 4.5, "english_notes": "IELTS 6.0 or TOEFL 4.5 (2026 scale) / 80 (legacy) or SAT ERW 590+.", "tuition_annual": {"amount": 29500, "currency": "USD", "usd": 29500}, "living_cost_annual": {"amount": 7800, "currency": "USD", "usd": 7800}, "financial_aid": {"type": "Merit", "max_coverage_pct": 100, "full_aid_possible": true, "grants": ["CUHK Admission Scholarships (up to 100% tuition)", "CUHK Fenghuang Scholars (+HKD 66k/yr)"], "summary": "Automatic scholarship review up to 100% full tuition + up to HKD 66,000/yr (~$8,460) living allowance."}, "deadlines": {"early": "2026-11-12", "regular": "2027-01-07", "label": "Advance Offer: Nov 12, 2026 (closed) | Regular: Jan 7, 2027"}, "georgia_notes": "Regular round deadline is Jan 7, 2027 — apply soon!", "admissions_url": "https://admission.cuhk.edu.hk/application/overseas-other-qualifications-non-local-international-team/faq/"}, {"id": "polito", "name": "Politecnico di Torino", "region": "Europe", "country": "Italy", "city": "Turin", "majors": ["Computer Science", "Engineering"], "programs": ["BSc in Computer Engineering (English)", "BSc in Mechanical Engineering (English)", "BSc in Electronic & Communications Engineering (English)"], "selectivity": "Moderate", "min_gpa_4": 3.0, "gpa_notes": "12-year secondary diploma (Georgian Atestati) + mandatory TIL-I or SAT.", "sat_policy": "Optional", "min_sat": 1300, "sat_range": "1300-1420", "ielts_min": 5.5, "toefl_min_120": 72, "toefl_min_6": 4.0, "english_notes": "CEFR B2 English certificate required (IELTS 5.5+ / TOEFL 72+); SAT >= 650 per section can substitute for TIL-I.", "tuition_annual": {"amount": 1022, "currency": "EUR", "usd": 1104}, "living_cost_annual": {"amount": 8500, "currency": "EUR", "usd": 9180}, "financial_aid": {"type": "Government Grant", "max_coverage_pct": 100, "full_aid_possible": true, "grants": ["EDISU Piemonte DSU Regional Scholarship (tuition waiver + housing + stipend)", "ISEE Parificato Fee Reduction"], "summary": "Low non-EU bracket (~€1,022/yr) + EDISU Piemonte DSU need-based regional scholarship covers full tuition, dorm, meals & cash stipend."}, "deadlines": {"early": null, "regular": "2027-04-30", "label": "Non-EU Visa Intake: Spring 2027 (~April/May) + Universitaly pre-enrollment"}, "georgia_notes": "Note: 2027/28 transitions to in-person CISIA tests (TOLC@UNI / CEnT@UNI); check official call.", "admissions_url": "https://www.polito.it/en/education/bachelor-s-degree-programmes/computer-engineering"}, {"id": "sapienza", "name": "Sapienza University of Rome", "region": "Europe", "country": "Italy", "city": "Rome", "majors": ["Computer Science"], "programs": ["BSc in Applied Computer Science and Artificial Intelligence (English)"], "selectivity": "Moderate", "min_gpa_4": 2.8, "gpa_notes": "12-year school diploma + mandatory SAT (>= 960) or CEnT-S entry test.", "sat_policy": "Required", "min_sat": 960, "sat_range": "1100-1350", "ielts_min": 5.5, "toefl_min_120": 80, "toefl_min_6": 4.5, "english_notes": "IELTS 5.5+ or TOEFL iBT 80+ required.", "tuition_annual": {"amount": 300, "currency": "EUR", "usd": 324}, "living_cost_annual": {"amount": 9600, "currency": "EUR", "usd": 10368}, "financial_aid": {"type": "Government Grant", "max_coverage_pct": 100, "full_aid_possible": true, "grants": ["LazioDiSCo DSU Regional Scholarship", "Developing/Partner Country Low Tuition (€300/yr)"], "summary": "Georgia qualifies for low flat tuition (~€300/yr) + LazioDiSCo DSU scholarship covers housing, meals & ~€7,000/yr stipend."}, "deadlines": {"early": null, "regular": "2027-05-15", "label": "MoveIN Pre-Selection (Visa-seeking): May 15, 2027 | Universitaly: Jun 30"}, "georgia_notes": "Apply via Sapienza MoveIN pre-selection by May 15 and Universitaly by June 30.", "admissions_url": "https://www.uniroma1.it/en/pagina/admissions"}, {"id": "constructor", "name": "Constructor University", "region": "Europe", "country": "Germany", "city": "Bremen", "majors": ["Computer Science", "Mathematics", "Engineering"], "programs": ["BSc in Computer Science", "BSc in Robotics and Intelligent Systems", "BSc in Mathematics, Modeling and Data Analytics", "BSc in Electrical and Computer Engineering"], "selectivity": "Moderate", "min_gpa_4": 3.2, "gpa_notes": "Direct admission with Georgian 12-year Atestati (private university).", "sat_policy": "Optional", "min_sat": 1300, "sat_range": "1250-1420", "ielts_min": 6.5, "toefl_min_120": 90, "toefl_min_6": 4.5, "english_notes": "IELTS 6.5, TOEFL 90 (4.5 new), or DET 110, or SAT ERW 600.", "tuition_annual": {"amount": 23850, "currency": "EUR", "usd": 25758}, "living_cost_annual": {"amount": 9500, "currency": "EUR", "usd": 10260}, "financial_aid": {"type": "Merit", "max_coverage_pct": 100, "full_aid_possible": false, "grants": ["Full Tuition Talent Scholarship", "Academic Achievement Scholarship (up to €11k/yr)", "Tuition Deferral"], "summary": "Up to 100% tuition via Talent Scholarships; living expenses (room & board ~€9.5k/yr) not covered by tuition grants."}, "deadlines": {"early": "2027-02-01", "regular": "2027-07-31", "label": "Early Action: Feb 1, 2027 | Rolling Visa: Jul 31, 2027"}, "georgia_notes": "Private English-language campus; 2027 tuition is €11,925/semester (€23,850/yr).", "admissions_url": "https://constructor.university/admission-aid/application-information-undergraduate"}, {"id": "saarland", "name": "Saarland University", "region": "Europe", "country": "Germany", "city": "Saarbrücken", "majors": ["Computer Science"], "programs": ["BSc in Computer Science (English)"], "selectivity": "Moderate", "min_gpa_4": 3.3, "gpa_notes": "Requires German HZB equivalence (verify Georgian 12-year Atestati via uni-assist).", "sat_policy": "Not Required", "min_sat": null, "sat_range": "N/A", "ielts_min": 6.0, "toefl_min_120": 80, "toefl_min_6": 4.5, "english_notes": "CEFR B2 advanced English recommended (IELTS 6.0+ / TOEFL 80+).", "tuition_annual": {"amount": 0, "currency": "EUR", "usd": 0}, "living_cost_annual": {"amount": 11208, "currency": "EUR", "usd": 12105}, "financial_aid": {"type": "Tuition-free Public", "max_coverage_pct": 100, "full_aid_possible": false, "grants": ["Public Tuition-Free Model (~€350/sem semester fee only)"], "summary": "Zero tuition fees; student pays only ~€350/semester admin/transit fee + ~€934/mo German visa blocked-account living costs."}, "deadlines": {"early": "2027-01-15", "regular": "2027-07-15", "label": "Early Rounds: Jan 15 & Apr 15, 2027 | Regular Winter: Jul 15, 2027"}, "georgia_notes": "Check Anabin/uni-assist for Georgian Atestati direct HZB vs. Studienkolleg requirement.", "admissions_url": "https://www.uni-saarland.de/en/study/programmes/bachelor/computer-science.html"}, {"id": "wut-poland", "name": "Warsaw University of Technology (WUT)", "region": "Europe", "country": "Poland", "city": "Warsaw", "majors": ["Computer Science", "Engineering"], "programs": ["BSc in Computer Science and Information Systems", "BSc in Data Science", "BSc in Aerospace / Civil / Electrical / Mechanical Engineering"], "selectivity": "Accessible", "min_gpa_4": 3.0, "gpa_notes": "High school diploma with strong math/physics/CS grades; apostille/recognition needed.", "sat_policy": "Not Required", "min_sat": null, "sat_range": "N/A", "ielts_min": 6.0, "toefl_min_120": 87, "toefl_min_6": 4.5, "english_notes": "IELTS 6.0 or TOEFL 87 (4.5 new) required; school MOI letters NOT accepted for BSc.", "tuition_annual": {"amount": 2750, "currency": "EUR", "usd": 2970}, "living_cost_annual": {"amount": 6500, "currency": "EUR", "usd": 7020}, "financial_aid": {"type": "Merit", "max_coverage_pct": 30, "full_aid_possible": false, "grants": ["NAWA Banach / Polish Bilateral Grants (limited)", "WUT Rector's Merit Scholarship (Year 2+)"], "summary": "Low base tuition (~11,700 PLN/yr ≈ €2,750/yr); limited first-year aid for non-EU students."}, "deadlines": {"early": null, "regular": "2027-07-15", "label": "October 2027 Intake: Opens May 2027 | Deadline: Mid-July 2027"}, "georgia_notes": "Duolingo is NOT accepted; must take IELTS/TOEFL/Cambridge.", "admissions_url": "https://www.students.pw.edu.pl/How-to-Apply/Admission-to-B.Sc"}, {"id": "tudelft", "name": "Delft University of Technology (TU Delft)", "region": "Europe", "country": "Netherlands", "city": "Delft", "majors": ["Computer Science", "Engineering"], "programs": ["BSc in Computer Science and Engineering (Numerus Fixus)", "BSc in Aerospace Engineering (Numerus Fixus)"], "selectivity": "Selective", "min_gpa_4": 3.5, "gpa_notes": "Georgian Atestati typically requires 1 year of university or VWO-equivalent math/physics + Numerus Fixus selection exam.", "sat_policy": "Not Required", "min_sat": null, "sat_range": "N/A", "ielts_min": 6.5, "toefl_min_120": 90, "toefl_min_6": 4.5, "english_notes": "IELTS 6.5 or TOEFL iBT 90 required.", "tuition_annual": {"amount": 19906, "currency": "EUR", "usd": 21498}, "living_cost_annual": {"amount": 14200, "currency": "EUR", "usd": 15336}, "financial_aid": {"type": "Merit", "max_coverage_pct": 15, "full_aid_possible": false, "grants": ["NL Scholarship (€5,000 Year 1 only)"], "summary": "Very limited bachelor's scholarships for non-EU; expect ~€34,106/yr total cost."}, "deadlines": {"early": null, "regular": "2027-01-15", "label": "Numerus Fixus (CSE & Aerospace): Jan 15, 2027 (Studielink)"}, "georgia_notes": "Strict Jan 15 Numerus Fixus deadline; verify VWO diploma equivalence with TU Delft early.", "admissions_url": "https://www.tudelft.nl/en/onderwijs/opleidingen/bachelors/computer-science-and-engineering/bachelor-of-computer-science-and-engineering/from-application-to-enrollment"}, {"id": "tue", "name": "Eindhoven University of Technology (TU/e)", "region": "Europe", "country": "Netherlands", "city": "Eindhoven", "majors": ["Computer Science", "Mathematics", "Engineering"], "programs": ["BSc in Computer Science and Engineering", "BSc in Applied Mathematics", "BSc in Electrical, Mechanical, Automotive, Chemical Engineering"], "selectivity": "Selective", "min_gpa_4": 3.4, "gpa_notes": "Requires VWO-equivalent math/science; Georgian Atestati may require 1 yr university or CCVX/Boswell-Bèta.", "sat_policy": "Not Required", "min_sat": null, "sat_range": "N/A", "ielts_min": 6.5, "toefl_min_120": 90, "toefl_min_6": 4.5, "english_notes": "IELTS 6.5 (no band <6.0) or TOEFL 90 (min 21 per section).", "tuition_annual": {"amount": 18600, "currency": "EUR", "usd": 20088}, "living_cost_annual": {"amount": 13500, "currency": "EUR", "usd": 14580}, "financial_aid": {"type": "Merit", "max_coverage_pct": 15, "full_aid_possible": false, "grants": ["NL Scholarship (€5,000 Year 1)"], "summary": "Non-EU BSc tuition is €18,600/yr (2026/27) rising to €22,400/yr (2027/28); minimal non-EU BSc aid."}, "deadlines": {"early": "2027-01-15", "regular": "2027-05-01", "label": "Numerus Fixus: Jan 15, 2027 | Standard Non-EU BSc: May 1, 2027"}, "georgia_notes": "Verify VWO equivalence early; CSE is Numerus Fixus (Jan 15 deadline).", "admissions_url": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-living-expenses"}, {"id": "bme-hungary", "name": "Budapest University of Technology and Economics (BME)", "region": "Europe", "country": "Hungary", "city": "Budapest", "majors": ["Computer Science", "Mathematics", "Engineering"], "programs": ["BSc in Computer Science Engineering", "BSc in Electrical, Mechanical, Civil, Chemical Engineering"], "selectivity": "Accessible", "min_gpa_4": 3.0, "gpa_notes": "Secondary diploma + online placement/entrance test in Math & Physics.", "sat_policy": "Not Required", "min_sat": null, "sat_range": "N/A", "ielts_min": 5.5, "toefl_min_120": 72, "toefl_min_6": 4.0, "english_notes": "IELTS 5.5+ / TOEFL 72+ or internal English test.", "tuition_annual": {"amount": 6400, "currency": "EUR", "usd": 6912}, "living_cost_annual": {"amount": 7000, "currency": "EUR", "usd": 7560}, "financial_aid": {"type": "Government Grant", "max_coverage_pct": 100, "full_aid_possible": true, "grants": ["Stipendium Hungaricum (100% tuition + dorm/allowance + HUF 43,700/mo + health insurance)"], "summary": "Fully funded via Stipendium Hungaricum (Georgia is an active partner country); self-funded tuition is €6,400-€7,000/yr."}, "deadlines": {"early": "2027-01-15", "regular": "2027-05-15", "label": "Stipendium Hungaricum: Jan 15, 2027 | Self-Funded Fall: May 15, 2027"}, "georgia_notes": "Stipendium Hungaricum requires applying on BOTH Tempus DreamApply and Georgia's IEC portal (iec.gov.ge) by Jan 15, 2027.", "admissions_url": "https://www.bme.hu/?language=en"}, {"id": "elte-hungary", "name": "Eötvös Loránd University (ELTE)", "region": "Europe", "country": "Hungary", "city": "Budapest", "majors": ["Computer Science", "Mathematics"], "programs": ["BSc in Computer Science", "BSc in Mathematics"], "selectivity": "Accessible", "min_gpa_4": 3.0, "gpa_notes": "Strong secondary school math grades + written & oral entrance exam.", "sat_policy": "Not Required", "min_sat": null, "sat_range": "N/A", "ielts_min": 5.5, "toefl_min_120": 72, "toefl_min_6": 4.0, "english_notes": "CEFR B2 English level required.", "tuition_annual": {"amount": 6400, "currency": "EUR", "usd": 6912}, "living_cost_annual": {"amount": 7000, "currency": "EUR", "usd": 7560}, "financial_aid": {"type": "Government Grant", "max_coverage_pct": 100, "full_aid_possible": true, "grants": ["Stipendium Hungaricum (100% tuition + dorm/allowance + monthly stipend)"], "summary": "Eligible for full Stipendium Hungaricum funding; self-funded tuition is €3,200/semester (€6,400/yr)."}, "deadlines": {"early": "2027-01-15", "regular": "2027-04-30", "label": "Stipendium Hungaricum: Jan 15, 2027 | Self-Funded: Apr 30, 2027"}, "georgia_notes": "Top QS-ranked Hungarian university; apply via both Tempus and Georgian IEC for Stipendium Hungaricum.", "admissions_url": "https://www.elte.hu/en/computer-science-bsc"}];
+</script>
+<script>
+(() => {
+  const REFERENCE_DATE_STR = '2026-12-04';
+
+  function convertGpa10To4(gpa10) {
+    const val = Number(gpa10);
+    if (!Number.isFinite(val) || val <= 0) return 0;
+    const clamped = Math.min(10, Math.max(1, val));
+    if (clamped >= 5.0) {
+      return Number((2.0 + ((clamped - 5.0) / 5.0) * 2.0).toFixed(2));
+    }
+    return Number((clamped * 0.4).toFixed(2));
+  }
+
+  function normalizeEnglishToIelts(type, score) {
+    if (type === 'none') return null;
+    const num = Number(score);
+    if (!Number.isFinite(num)) return null;
+    if (type === 'ielts') return num;
+    if (type === 'toefl120') {
+      if (num >= 110) return 8.0;
+      if (num >= 100) return 7.5;
+      if (num >= 90) return 7.0;
+      if (num >= 79) return 6.5;
+      if (num >= 70) return 6.0;
+      if (num >= 60) return 5.5;
+      return 5.0;
+    }
+    if (type === 'toefl6') {
+      if (num >= 5.5) return 7.5;
+      if (num >= 5.0) return 7.0;
+      if (num >= 4.5) return 6.5;
+      if (num >= 4.0) return 6.0;
+      return 5.5;
+    }
+    return null;
+  }
+
+  function estimateOutOfPocketCost(uni, profile) {
+    const tuition = uni.tuition_annual.usd;
+    const living = uni.living_cost_annual.usd;
+    const gross = tuition + living;
+    const aid = uni.financial_aid;
+    const gpa4 = convertGpa10To4(profile.gpa10);
+    const sat = profile.noSat ? null : Number(profile.sat);
+
+    let estimatedAid = 0;
+    let aidNote = 'Self-funded estimate';
+
+    if (aid.type === 'Tuition-free Public') {
+      estimatedAid = 0;
+      aidNote = 'Tuition-free public model (~$350/sem fee + living)';
+    } else if (aid.type === 'Need-blind' || aid.type === 'Need-based') {
+      if (profile.needFullAid || profile.budget < gross * 0.5) {
+        const targetNet = profile.needFullAid ? Math.min(profile.budget, 2500) : profile.budget;
+        const maxAid = Math.round(gross * (aid.max_coverage_pct / 100));
+        estimatedAid = Math.min(maxAid, Math.max(0, gross - targetNet));
+        aidNote = `Need-based est. (up to ${aid.max_coverage_pct}% COA)`;
+      } else {
+        estimatedAid = 0;
+        aidNote = 'Budget covers full COA';
+      }
+    } else if (aid.type === 'Government Grant') {
+      if (profile.needFullAid || profile.budget < gross) {
+        estimatedAid = Math.round(gross * (aid.max_coverage_pct / 100));
+        aidNote = 'With competitive govt. grant (DSU/MEXT/Stipendium)';
+      } else {
+        estimatedAid = 0;
+        aidNote = 'Self-funded (grant optional)';
+      }
+    } else if (aid.type === 'Merit') {
+      const strongAcademic = gpa4 >= 3.7 && (sat === null || sat >= 1450);
+      const midAcademic = gpa4 >= 3.4 && (sat === null || sat >= 1340);
+      if (aid.max_coverage_pct >= 80 && strongAcademic) {
+        const coverable = aid.full_aid_possible ? gross : tuition;
+        estimatedAid = Math.round(coverable * (aid.max_coverage_pct / 100));
+        aidNote = 'Competitive merit scholarship est.';
+      } else if (midAcademic) {
+        estimatedAid = Math.round(tuition * Math.min(0.5, aid.max_coverage_pct / 100));
+        aidNote = 'Partial merit scholarship est.';
+      } else {
+        estimatedAid = Math.round(tuition * Math.min(0.15, aid.max_coverage_pct / 100));
+        aidNote = 'Base merit est.';
+      }
+    }
+
+    const netCost = Math.max(0, gross - estimatedAid);
+    return { gross, estimatedAid, netCost, aidNote };
+  }
+
+  function classifyTier(uni, profile) {
+    const gpa4 = convertGpa10To4(profile.gpa10);
+    const sat = profile.noSat ? null : Number(profile.sat);
+    const gpaDiff = gpa4 - uni.min_gpa_4;
+    const satDiff = (sat !== null && uni.min_sat !== null) ? (sat - uni.min_sat) : 0;
+
+    if (uni.selectivity === 'Hyper-Selective') {
+      return 'Reach';
+    }
+
+    if (uni.sat_policy === 'Required' && sat === null) {
+      return 'Reach';
+    }
+
+    if (uni.selectivity === 'Accessible') {
+      if (gpaDiff >= 0 && (uni.min_sat === null || sat === null || satDiff >= -20)) {
+        return 'Safety';
+      }
+      return 'Target';
+    }
+
+    if (uni.selectivity === 'Moderate') {
+      if (gpaDiff >= 0.25 && (uni.min_sat === null || sat === null || satDiff >= 50)) {
+        return 'Safety';
+      }
+      if (gpaDiff >= -0.15 && (uni.min_sat === null || sat === null || satDiff >= -60)) {
+        return 'Target';
+      }
+      return 'Reach';
+    }
+
+    // Selective
+    if (gpaDiff >= 0.2 && (uni.min_sat === null || (sat !== null && satDiff >= 70))) {
+      return 'Safety';
+    }
+    if (gpaDiff >= -0.1 && (uni.min_sat === null || sat === null || satDiff >= -40)) {
+      return 'Target';
+    }
+    return 'Reach';
+  }
+
+  function collectWarnings(uni, profile, refDateStr = REFERENCE_DATE_STR) {
+    const warnings = [];
+    const gpa4 = convertGpa10To4(profile.gpa10);
+    const sat = profile.noSat ? null : Number(profile.sat);
+
+    if (uni.sat_policy === 'Required' && sat === null) {
+      warnings.push({ level: 'danger', text: `SAT/ACT Required (benchmark ${uni.min_sat || 'varies'}) — you selected No SAT` });
+    } else if (sat !== null && uni.min_sat !== null && sat < uni.min_sat) {
+      warnings.push({ level: 'warn', text: `SAT ${sat} is below typical benchmark (${uni.min_sat})` });
+    }
+
+    if (gpa4 < uni.min_gpa_4) {
+      warnings.push({ level: 'warn', text: `Converted GPA ${gpa4.toFixed(2)} is below target ${uni.min_gpa_4.toFixed(2)}` });
+    }
+
+    if (profile.englishType === 'none') {
+      warnings.push({ level: 'danger', text: `English test required (min IELTS ${uni.ielts_min} / TOEFL ${uni.toefl_min_120})` });
+    } else {
+      const num = Number(profile.englishScore);
+      if (profile.englishType === 'ielts' && num < uni.ielts_min) {
+        warnings.push({ level: 'danger', text: `IELTS ${num} is below minimum ${uni.ielts_min}` });
+      } else if (profile.englishType === 'toefl120' && num < uni.toefl_min_120) {
+        warnings.push({ level: 'danger', text: `TOEFL ${num} is below minimum ${uni.toefl_min_120}` });
+      } else if (profile.englishType === 'toefl6' && num < uni.toefl_min_6) {
+        warnings.push({ level: 'danger', text: `TOEFL ${num} (2026 scale) is below minimum ${uni.toefl_min_6}` });
+      }
+    }
+
+    if (uni.deadlines && uni.deadlines.regular) {
+      const ref = new Date(refDateStr + 'T00:00:00Z');
+      const reg = new Date(uni.deadlines.regular + 'T00:00:00Z');
+      const daysLeft = Math.round((reg - ref) / (1000 * 60 * 60 * 24));
+      if (daysLeft < 0) {
+        warnings.push({ level: 'danger', text: `Regular deadline (${uni.deadlines.regular}) has passed` });
+      } else if (daysLeft <= 45) {
+        warnings.push({ level: 'warn', text: `Upcoming deadline in ${daysLeft} days (${uni.deadlines.regular})` });
+      }
+    }
+
+    return warnings;
+  }
+
+  function computeMatchScore(uni, profile, costInfo, tier, warnings) {
+    let score = 70;
+    if (tier === 'Target') score += 15;
+    else if (tier === 'Safety') score += 12;
+    else score += 5;
+
+    const effectiveCap = profile.needFullAid ? 5000 : profile.budget;
+    if (costInfo.netCost <= effectiveCap) score += 20;
+    else score -= Math.min(25, Math.round((costInfo.netCost - effectiveCap) / 2500));
+
+    score -= warnings.filter(w => w.level === 'danger').length * 14;
+    score -= warnings.filter(w => w.level === 'warn').length * 6;
+    return Math.max(0, Math.min(100, score));
+  }
+
+  function evaluateUniversities(universities, profile) {
+    const effectiveCap = profile.needFullAid ? 5000 : profile.budget;
+
+    const results = universities
+      .filter(u => profile.regions.includes(u.region))
+      .filter(u => profile.major === 'All' || u.majors.includes(profile.major))
+      .map(u => {
+        const costInfo = estimateOutOfPocketCost(u, profile);
+        const tier = classifyTier(u, profile);
+        const warnings = collectWarnings(u, profile);
+        const withinBudget = costInfo.netCost <= effectiveCap;
+        const matchScore = computeMatchScore(u, profile, costInfo, tier, warnings);
+        return { ...u, costInfo, tier, warnings, withinBudget, matchScore };
+      })
+      .filter(u => profile.tierFilter === 'All' || u.tier === profile.tierFilter);
+
+    results.sort((a, b) => {
+      if (profile.sortBy === 'cost') return a.costInfo.netCost - b.costInfo.netCost;
+      if (profile.sortBy === 'aid') return b.financial_aid.max_coverage_pct - a.financial_aid.max_coverage_pct;
+      if (profile.sortBy === 'deadline') {
+        return (a.deadlines.regular || '9999-12-31').localeCompare(b.deadlines.regular || '9999-12-31');
+      }
+      return b.matchScore - a.matchScore;
+    });
+
+    return results;
+  }
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = {
+      convertGpa10To4,
+      normalizeEnglishToIelts,
+      estimateOutOfPocketCost,
+      classifyTier,
+      collectWarnings,
+      evaluateUniversities
+    };
+    return;
+  }
+
+  // Browser UI Controller
+  let ALL_UNIVERSITIES = [];
+  let PINNED_IDS = new Set();
+  let COST_CHART = null;
+
+  const els = {
+    gpa10: document.getElementById('gpa10-input'),
+    gpa10Badge: document.getElementById('gpa10-badge'),
+    gpa4Display: document.getElementById('gpa4-display'),
+    gpaPctDisplay: document.getElementById('gpa-pct-display'),
+    sat: document.getElementById('sat-input'),
+    satBadge: document.getElementById('sat-badge'),
+    noSat: document.getElementById('no-sat-checkbox'),
+    englishType: document.getElementById('english-type'),
+    englishScore: document.getElementById('english-score'),
+    budget: document.getElementById('budget-input'),
+    budgetBadge: document.getElementById('budget-badge'),
+    fullAid: document.getElementById('full-aid-checkbox'),
+    major: document.getElementById('major-select'),
+    tierFilter: document.getElementById('tier-filter'),
+    sortSelect: document.getElementById('sort-select'),
+    regionInputs: () => Array.from(document.querySelectorAll('input[name="region"]')),
+    resetBtn: document.getElementById('reset-btn'),
+    themeBtn: document.getElementById('theme-toggle-btn'),
+    grid: document.getElementById('university-grid'),
+    emptyState: document.getElementById('empty-state'),
+    resultsTitle: document.getElementById('results-title'),
+    resultsNote: document.getElementById('results-note'),
+    kpiTotal: document.getElementById('kpi-total'),
+    kpiBudgetSub: document.getElementById('kpi-budget-sub'),
+    kpiTiers: document.getElementById('kpi-tiers'),
+    kpiLowest: document.getElementById('kpi-lowest-cost'),
+    kpiFullAid: document.getElementById('kpi-full-aid'),
+    compareOpenBtn: document.getElementById('compare-open-btn'),
+    compareCount: document.getElementById('compare-count'),
+    compareModal: document.getElementById('compare-modal'),
+    compareBackdrop: document.getElementById('compare-backdrop'),
+    closeCompareBtn: document.getElementById('close-compare-btn'),
+    clearCompareBtn: document.getElementById('clear-compare-btn'),
+    compareTableWrap: document.getElementById('compare-table-wrap'),
+    costCanvas: document.getElementById('cost-chart')
+  };
+
+  function getProfile() {
+    return {
+      gpa10: Number(els.gpa10.value),
+      sat: Number(els.sat.value),
+      noSat: els.noSat.checked,
+      englishType: els.englishType.value,
+      englishScore: Number(els.englishScore.value),
+      budget: Number(els.budget.value),
+      needFullAid: els.fullAid.checked,
+      major: els.major.value,
+      regions: els.regionInputs().filter(c => c.checked).map(c => c.value),
+      tierFilter: els.tierFilter.value,
+      sortBy: els.sortSelect.value
+    };
+  }
+
+  function formatUsd(n) {
+    return '$' + Math.round(n).toLocaleString('en-US');
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderChart(matches) {
+    if (typeof Chart === 'undefined' || !els.costCanvas) return;
+    const top8 = matches.slice(0, 8);
+    const labels = top8.map(u => u.name.length > 26 ? u.name.slice(0, 24) + '…' : u.name);
+    const netData = top8.map(u => u.costInfo.netCost);
+    const aidData = top8.map(u => u.costInfo.estimatedAid);
+
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    const textColor = isLight ? '#334155' : '#cbd5e1';
+    const gridColor = isLight ? 'rgba(15, 23, 42, 0.08)' : 'rgba(148, 163, 184, 0.14)';
+
+    if (COST_CHART) COST_CHART.destroy();
+    COST_CHART = new Chart(els.costCanvas.getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          { label: 'Est. Out-of-Pocket (USD/yr)', data: netData, backgroundColor: '#38bdf8', borderRadius: 4 },
+          { label: 'Est. Aid / Grant (USD/yr)', data: aidData, backgroundColor: '#10b981', borderRadius: 4 }
+        ]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: { stacked: true, ticks: { color: textColor, callback: v => '$' + (v / 1000) + 'k' }, grid: { color: gridColor } },
+          y: { stacked: true, ticks: { color: textColor, font: { size: 11 } }, grid: { display: false } }
+        },
+        plugins: {
+          legend: { labels: { color: textColor } }
+        }
+      }
+    });
+  }
+
+  function render() {
+    const profile = getProfile();
+    const gpa4 = convertGpa10To4(profile.gpa10);
+    els.gpa10Badge.textContent = `${profile.gpa10.toFixed(1)} / 10`;
+    els.gpa4Display.textContent = gpa4.toFixed(2);
+    els.gpaPctDisplay.textContent = `${Math.round(profile.gpa10 * 10)}%`;
+
+    els.sat.disabled = profile.noSat;
+    els.satBadge.textContent = profile.noSat ? 'None' : String(profile.sat);
+    els.englishScore.disabled = profile.englishType === 'none';
+    els.budgetBadge.textContent = formatUsd(profile.budget);
+
+    const matches = evaluateUniversities(ALL_UNIVERSITIES, profile);
+    const withinCount = matches.filter(u => u.withinBudget).length;
+    const reachCount = matches.filter(u => u.tier === 'Reach').length;
+    const targetCount = matches.filter(u => u.tier === 'Target').length;
+    const safetyCount = matches.filter(u => u.tier === 'Safety').length;
+    const fullAidCount = matches.filter(u => u.financial_aid.full_aid_possible).length;
+    const lowestNet = matches.length ? Math.min(...matches.map(u => u.costInfo.netCost)) : null;
+
+    els.kpiTotal.textContent = String(matches.length);
+    els.kpiBudgetSub.textContent = `${withinCount} within ${profile.needFullAid ? '$5,000 full-aid cap' : formatUsd(profile.budget)}`;
+    els.kpiTiers.textContent = `${reachCount} / ${targetCount} / ${safetyCount}`;
+    els.kpiLowest.textContent = lowestNet !== null ? formatUsd(lowestNet) : '—';
+    els.kpiFullAid.textContent = String(fullAidCount);
+
+    els.resultsTitle.textContent = `University Matches (${matches.length})`;
+    els.resultsNote.textContent = profile.needFullAid
+      ? 'Full/near-full aid filter active (≤ $5,000/yr out-of-pocket cap)'
+      : `Sorted by ${els.sortSelect.options[els.sortSelect.selectedIndex].text}`;
+
+    renderChart(matches);
+
+    if (matches.length === 0) {
+      els.grid.innerHTML = '';
+      els.emptyState.classList.remove('hidden');
+      return;
+    }
+
+    els.emptyState.classList.add('hidden');
+    els.grid.innerHTML = matches.map(u => {
+      const isPinned = PINNED_IDS.has(u.id);
+      const warningsHtml = u.warnings.map(w =>
+        `<div class="warning-chip ${w.level === 'danger' ? 'danger' : ''}">${escapeHtml(w.text)}</div>`
+      ).join('');
+
+      return `
+        <article class="uni-card" data-id="${escapeHtml(u.id)}">
+          <div class="card-top">
+            <div>
+              <h3 class="card-title">${escapeHtml(u.name)}</h3>
+              <div class="card-loc">${escapeHtml(u.city)}, ${escapeHtml(u.country)} · ${escapeHtml(u.region)}</div>
+            </div>
+            <span class="tier-badge tier-${escapeHtml(u.tier)}">${escapeHtml(u.tier)}</span>
+          </div>
+
+          <ul class="program-list">
+            ${u.programs.slice(0, 3).map(p => `<li>${escapeHtml(p)}</li>`).join('')}
+          </ul>
+
+          <div class="cost-box">
+            <div class="cost-main">
+              <span class="cost-label">Est. Out-of-Pocket / yr</span>
+              <span class="cost-net">${formatUsd(u.costInfo.netCost)}</span>
+              <span class="cost-gross">Gross: ${formatUsd(u.costInfo.gross)} · ${escapeHtml(u.costInfo.aidNote)}</span>
+            </div>
+            <span class="budget-pill ${u.withinBudget ? 'budget-ok' : 'budget-over'}">
+              ${u.withinBudget ? 'Within Budget' : 'Over Budget'}
+            </span>
+          </div>
+
+          <div class="meta-grid">
+            <div class="meta-item"><span>Aid Type</span><strong>${escapeHtml(u.financial_aid.type)} (up to ${u.financial_aid.max_coverage_pct}%)</strong></div>
+            <div class="meta-item"><span>SAT / Min GPA</span><strong>${escapeHtml(u.sat_policy)}${u.min_sat ? ` (${u.min_sat}+)` : ''} · ${u.min_gpa_4.toFixed(1)}</strong></div>
+            <div class="meta-item"><span>English Min</span><strong>IELTS ${u.ielts_min} / TOEFL ${u.toefl_min_120} (${u.toefl_min_6})</strong></div>
+            <div class="meta-item"><span>Deadline</span><strong>${escapeHtml(u.deadlines.regular || 'Check portal')}</strong></div>
+          </div>
+
+          <p class="aid-summary">${escapeHtml(u.financial_aid.summary)} ${u.georgia_notes ? `<strong>GE Note:</strong> ${escapeHtml(u.georgia_notes)}` : ''}</p>
+
+          ${warningsHtml ? `<div class="warnings-list">${warningsHtml}</div>` : ''}
+
+          <div class="card-footer">
+            <button class="btn ${isPinned ? 'btn-primary' : 'btn-secondary'} pin-btn" type="button" data-id="${escapeHtml(u.id)}">
+              ${isPinned ? 'Pinned ✓' : '+ Compare'}
+            </button>
+            <a class="btn btn-ghost" href="${escapeHtml(u.admissions_url)}" target="_blank" rel="noopener noreferrer">
+              Official Admissions ↗
+            </a>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  function updateCompareButton() {
+    els.compareCount.textContent = String(PINNED_IDS.size);
+    els.compareOpenBtn.disabled = PINNED_IDS.size < 2;
+  }
+
+  function openCompareModal() {
+    const profile = getProfile();
+    const pinned = evaluateUniversities(ALL_UNIVERSITIES, profile).filter(u => PINNED_IDS.has(u.id));
+    if (pinned.length < 2) return;
+
+    const rows = [
+      ['Country / City', u => `${u.city}, ${u.country}`],
+      ['Match Tier', u => u.tier],
+      ['Est. Net Cost / yr', u => formatUsd(u.costInfo.netCost)],
+      ['Gross Tuition + Living', u => formatUsd(u.costInfo.gross)],
+      ['Financial Aid', u => `${u.financial_aid.type} (up to ${u.financial_aid.max_coverage_pct}%)`],
+      ['Min GPA (4.0)', u => u.min_gpa_4.toFixed(2)],
+      ['SAT Policy', u => `${u.sat_policy} (${u.sat_range})`],
+      ['English Min', u => `IELTS ${u.ielts_min} / TOEFL ${u.toefl_min_120} (${u.toefl_min_6})`],
+      ['Deadlines', u => u.deadlines.label],
+      ['Georgia Note', u => u.georgia_notes || '—']
+    ];
+
+    els.compareTableWrap.innerHTML = `
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            ${pinned.map(u => `<th>${escapeHtml(u.name)}</th>`).join('')}
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map(([label, fn]) => `
+            <tr>
+              <th>${escapeHtml(label)}</th>
+              ${pinned.map(u => `<td>${escapeHtml(fn(u))}</td>`).join('')}
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    `;
+    els.compareModal.classList.remove('hidden');
+  }
+
+  function bindEvents() {
+    const inputs = [
+      els.gpa10, els.sat, els.noSat, els.englishType, els.englishScore,
+      els.budget, els.fullAid, els.major, els.tierFilter, els.sortSelect,
+      ...els.regionInputs()
+    ];
+    inputs.forEach(el => {
+      el.addEventListener('input', render);
+      el.addEventListener('change', render);
+    });
+
+    els.englishType.addEventListener('change', () => {
+      if (els.englishType.value === 'ielts') els.englishScore.value = '7.0';
+      else if (els.englishType.value === 'toefl120') els.englishScore.value = '95';
+      else if (els.englishType.value === 'toefl6') els.englishScore.value = '5.0';
+      render();
+    });
+
+    els.resetBtn.addEventListener('click', () => {
+      els.gpa10.value = '9.2';
+      els.sat.value = '1460';
+      els.noSat.checked = false;
+      els.englishType.value = 'ielts';
+      els.englishScore.value = '7.0';
+      els.budget.value = '15000';
+      els.fullAid.checked = false;
+      els.major.value = 'All';
+      els.tierFilter.value = 'All';
+      els.sortSelect.value = 'match';
+      els.regionInputs().forEach(c => { c.checked = true; });
+      render();
+    });
+
+    els.themeBtn.addEventListener('click', () => {
+      const curr = document.documentElement.getAttribute('data-theme');
+      const next = curr === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      els.themeBtn.textContent = next === 'dark' ? 'Light Mode' : 'Dark Mode';
+      render();
+    });
+
+    els.grid.addEventListener('click', (e) => {
+      const btn = e.target.closest('.pin-btn');
+      if (!btn) return;
+      const id = btn.getAttribute('data-id');
+      if (PINNED_IDS.has(id)) {
+        PINNED_IDS.delete(id);
+      } else if (PINNED_IDS.size < 4) {
+        PINNED_IDS.add(id);
+      }
+      updateCompareButton();
+      render();
+    });
+
+    els.compareOpenBtn.addEventListener('click', openCompareModal);
+    els.closeCompareBtn.addEventListener('click', () => els.compareModal.classList.add('hidden'));
+    els.compareBackdrop.addEventListener('click', () => els.compareModal.classList.add('hidden'));
+    els.clearCompareBtn.addEventListener('click', () => {
+      PINNED_IDS.clear();
+      updateCompareButton();
+      els.compareModal.classList.add('hidden');
+      render();
+    });
+  }
+
+  async function init() {
+    bindEvents();
+    if (Array.isArray(window.__UNIVERSITIES_DATA__)) {
+      ALL_UNIVERSITIES = window.__UNIVERSITIES_DATA__;
+      render();
+      return;
+    }
+    try {
+      const res = await fetch('./universities.json');
+      const data = await res.json();
+      ALL_UNIVERSITIES = data.universities || [];
+      render();
+    } catch (err) {
+      els.grid.innerHTML = '<div class="empty-state"><h3>Unable to load universities.json</h3><p>Serve this folder over HTTP (e.g. <code>python3 -m http.server</code>) to fetch local JSON.</p></div>';
+    }
+  }
+
+  init();
+})();
+
+</script>
+</body>
+</html>
